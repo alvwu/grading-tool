@@ -1,0 +1,13 @@
+# Local-only inputs, outputs, and credentials
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.numbers
+*.xlsx
+*.xls
+*.csv
