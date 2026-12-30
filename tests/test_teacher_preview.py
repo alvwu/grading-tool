@@ -43,6 +43,13 @@ class TeacherPreviewTests(unittest.TestCase):
         data, _ = preview.attendance_export(frame, ("Student ID", None, None), ["01/13/2027"])
         self.assertEqual(len(preview.workbook_summary(data)[0]), 4)
 
+    def test_literal_workbooks_are_not_rewritten(self):
+        from app import create_attendance_excel
+        frame = preview.example_frame("Attendance")
+        original = create_attendance_excel(frame, "Student ID", None, None,
+                                            ["01/13/2027", "01/11/2027", "01/12/2027"])
+        self.assertEqual(preview.protect_excel(original), original.getvalue())
+
     def test_formula_and_error_like_inputs_become_literal(self):
         frame = preview.example_frame("Grade transfer")
         frame.loc[0, "Student ID"] = "=1+1"
