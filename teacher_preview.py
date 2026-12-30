@@ -176,15 +176,25 @@ def grade_counts(roster, columns):
 
 def protect_excel(raw):
     """The generated file contains only values. Force formula/error-looking input to literal text."""
-    book = load_workbook(raw)
-    for sheet in book:
-        for row in sheet.iter_rows():
-            for cell in row:
-                if cell.data_type in ("f", "e"):
-                    cell.data_type = "s"
-    result = io.BytesIO()
-    book.save(result)
-    return result.getvalue()
+    original = raw.getvalue()
+    book = load_workbook(io.BytesIO(original))
+    try:
+        needs_sanitization = False
+        for sheet in book:
+            for row in sheet.iter_rows():
+                for cell in row:
+                    if cell.data_type in ("f", "e"):
+                        cell.data_type = "s"
+                        needs_sanitization = True
+        # Keep the original workbook bytes when there is nothing to sanitize.
+        # This preserves every existing Excel detail, not just rendered values.
+        if not needs_sanitization:
+            return original
+        result = io.BytesIO()
+        book.save(result)
+        return result.getvalue()
+    finally:
+        book.close()
 
 
 def unsupported_number(value):
