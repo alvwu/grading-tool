@@ -16,7 +16,7 @@ Default mode uses fictional sample records, no uploaded documents. Try Grade tra
 - This is a draft for synthetic and de-identified data only. Real student records require a school-approved environment; a public URL is not authorization.
 - Run on localhost; no external AI or analytics calls, persistent database, telemetry integration, or server-side saved templates are introduced. Do not deploy publicly from this branch.
 - The legacy Numbers parser uses a temporary directory cleaned on completion. The preview adds archive path, size, entry-count, encrypted-entry, and symlink checks before parsing, caps the table, and avoids printing raw parser errors. Uploaded worksheet text is not inserted in HTML. No user/student data is present in the test fixtures.
-- Preview exports neutralize Excel formula/error-like text as strings, including in individual student sheets.
+- Ordinary generated workbooks are passed through byte for byte without a rewrite. Preview exports containing formula/error-like text are neutralized as strings, including in individual student sheets. This is the intentional safety exception, not a grading calculation change.
 - Uploaded files remain in the Streamlit session while used. Remove the file and close the session when done. Downloaded files contain the original identifiers, so keep them private.
 - Before any deployment for actual student data, review authentication, TLS, server logging, resource isolation, dependencies, retention and school requirements. The current public app remains untouched.
 
